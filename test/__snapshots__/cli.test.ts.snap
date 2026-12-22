@@ -1,0 +1,28 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`--fix > changes only service tag lines in fixtures/before 1`] = `
+"catalog: service example-service, owner example-team (spec.owner)
+fixed deploy/monitors.yaml:18
+  -         - !Sub 'service:\${Service}'
+  +         - service:example-service
+fixed monitors/latency.json:7
+  +     "service:example-service",
+deploy/monitors.yaml:17  team-mismatch     team:old-team-name does not match spec.owner example-team
+1 finding in 2 tag lists, 0 fixable with --fix"
+`;
+
+exports[`sample fixtures > fixtures/before has 3 findings and exits 1 1`] = `
+"catalog: service example-service, owner example-team (spec.owner)
+deploy/monitors.yaml:17  team-mismatch     team:old-team-name does not match spec.owner example-team
+deploy/monitors.yaml:18  service-mismatch  service:example_service does not match metadata.name example-service
+    near miss: example_service -> example-service (differs only in case or separators)
+monitors/latency.json:6  missing-service   no service tag, expected service:example-service
+3 findings in 2 tag lists, 2 fixable with --fix"
+`;
+
+exports[`sample fixtures > fixtures/needs-review reports cannot-verify and missing-team 1`] = `
+"catalog: service example-api, owner example-team (spec.owner)
+deploy/monitors.yaml:17  cannot-verify     cannot verify !Sub 'service:\${ServiceName}': parameter ServiceName has no Default
+deploy/monitors.yaml:25  missing-team      no team tag (spec.owner is example-team); not added automatically
+2 findings in 2 tag lists, 0 fixable with --fix"
+`;

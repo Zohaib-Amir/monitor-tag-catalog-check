@@ -1,0 +1,18 @@
+# Sample data: not a real service.
+# The Service parameter is the metric namespace, which uses an underscore.
+AWSTemplateFormatVersion: '2010-09-09'
+Parameters:
+  Service:
+    Type: String
+    Default: example_service
+Resources:
+  ErrorRateMonitor:
+    Type: Datadog::Monitors::Monitor
+    Properties:
+      Name: example-service error rate
+      Type: query alert
+      Query: !Sub 'sum(last_5m):sum:${Service}.errors{*}.as_count() > 10'
+      Message: Sample monitor.
+      Tags:
+        - team:example-team
+        - service:example-service

@@ -1,0 +1,9 @@
+# Sample data: not a real service.
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: example-service
+spec:
+  type: service
+  owner: example-team
+  lifecycle: production

@@ -1,0 +1,17 @@
+{
+  "name": "example-service p99 latency",
+  "type": "query alert",
+  "query": "avg(last_5m):p99:example_service.request.duration{*} > 2",
+  "message": "Sample monitor.",
+  "tags": [
+    "service:example-service",
+    "team:example-team",
+    "cui:example-interaction",
+    "journey:example-journey"
+  ],
+  "options": {
+    "thresholds": {
+      "critical": 2
+    }
+  }
+}

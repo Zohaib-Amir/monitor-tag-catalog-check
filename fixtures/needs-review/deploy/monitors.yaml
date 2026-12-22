@@ -1,0 +1,27 @@
+# Sample data: not a real service.
+# ServiceName has no Default, so its value is only known at deploy time.
+AWSTemplateFormatVersion: '2010-09-09'
+Parameters:
+  ServiceName:
+    Type: String
+Resources:
+  LatencyMonitor:
+    Type: Datadog::Monitors::Monitor
+    Properties:
+      Name: example-api p99 latency
+      Type: query alert
+      Query: !Sub 'avg(last_5m):p99:${ServiceName}.request.duration{*} > 2'
+      Message: Sample monitor.
+      Tags:
+        - team:example-team
+        - !Sub 'service:${ServiceName}'
+  ErrorRateMonitor:
+    Type: Datadog::Monitors::Monitor
+    Properties:
+      Name: example-api error rate
+      Type: query alert
+      Query: 'sum(last_5m):sum:example_api.errors{*}.as_count() > 10'
+      Message: Sample monitor.
+      Tags:
+        - service:example-api
+        - system:example-system
